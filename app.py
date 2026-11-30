@@ -9,11 +9,13 @@ tarefas = [
     {"id": 4, "titulo": "Fazer exercícios", "feito": True},
 ]
 
+
 def buscar_tarefa(tarefas, id_tarefa):
     for t in tarefas:
         if t["id"] == id_tarefa:
             return t
     return None
+
 
 @app.route("/tarefas/<int:id_tarefa>", methods=["PUT"])
 def atualizar_tarefa(id_tarefa):
@@ -25,6 +27,7 @@ def atualizar_tarefa(id_tarefa):
     tarefa["feito"] = dados.get("feito", tarefa["feito"])
     return jsonify(tarefa)
 
+
 @app.route("/tarefas/<int:id_tarefa>", methods=["DELETE"])
 def remover_tarefa(id_tarefa):
     tarefa = buscar_tarefa(tarefas, id_tarefa)
@@ -33,13 +36,16 @@ def remover_tarefa(id_tarefa):
     tarefas.remove(tarefa)
     return "", 204
 
+
 @app.route("/")
 def inicio():
     return "API de tarefas funcionando!"
 
+
 @app.route("/tarefas")
 def listar_tarefas():
-    return jsonify(tarefas) 
+    return jsonify(tarefas)
+
 
 @app.route("/tarefas/<int:id_tarefa>")
 def obter_tarefa(id_tarefa):
@@ -47,6 +53,7 @@ def obter_tarefa(id_tarefa):
     if not tarefa:
         return jsonify({"erro": "Tarefa não encontrada"}), 404
     return jsonify(tarefa)
+
 
 @app.route("/tarefas", methods=["POST"])
 def criar_tarefa():
@@ -57,6 +64,7 @@ def criar_tarefa():
     nova = {"id": novo_id, "titulo": dados["titulo"], "feito": False}
     tarefas.append(nova)
     return jsonify(nova), 201
+
 
 if __name__ == "__main__":
     app.run(debug=True)
