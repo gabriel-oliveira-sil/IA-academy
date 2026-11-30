@@ -25,6 +25,14 @@ def atualizar_tarefa(id_tarefa):
     tarefa["feito"] = dados.get("feito", tarefa["feito"])
     return jsonify(tarefa)
 
+@app.route("/tarefas/<int:id_tarefa>", methods=["DELETE"])
+def remover_tarefa(id_tarefa):
+    tarefa = buscar_tarefa(tarefas, id_tarefa)
+    if not tarefa:
+        return jsonify({"erro": "Tarefa não encontrada"}), 404
+    tarefas.remove(tarefa)
+    return "", 204
+
 @app.route("/")
 def inicio():
     return "API de tarefas funcionando!"
