@@ -22,6 +22,7 @@ def atualizar_tarefa(id_tarefa):
         return jsonify({"erro": "Tarefa não encontrada"}), 404
     dados = request.get_json()
     tarefa["titulo"] = dados.get("titulo", tarefa["titulo"])
+    tarefa["feito"] = dados.get("feito", tarefa["feito"])
     return jsonify(tarefa)
 
 @app.route("/")
