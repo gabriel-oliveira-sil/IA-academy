@@ -15,6 +15,15 @@ def buscar_tarefa(tarefas, id_tarefa):
             return t
     return None
 
+@app.route("/tarefas/<int:id_tarefa>", methods=["PUT"])
+def atualizar_tarefa(id_tarefa):
+    tarefa = buscar_tarefa(tarefas, id_tarefa)
+    if not tarefa:
+        return jsonify({"erro": "Tarefa não encontrada"}), 404
+    dados = request.get_json()
+    tarefa["titulo"] = dados.get("titulo", tarefa["titulo"])
+    return jsonify(tarefa)
+
 @app.route("/")
 def inicio():
     return "API de tarefas funcionando!"
