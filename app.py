@@ -44,7 +44,12 @@ def inicio():
 
 @app.route("/tarefas")
 def listar_tarefas():
-    return jsonify(tarefas)
+    busca = request.args.get("busca")
+    if busca is None:
+        return jsonify(tarefas)
+    termo = busca.casefold()
+    encontradas = [t for t in tarefas if termo in t["titulo"].casefold()]
+    return jsonify(encontradas)
 
 
 @app.route("/tarefas/<int:id_tarefa>")
