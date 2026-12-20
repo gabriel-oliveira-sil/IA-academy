@@ -17,6 +17,11 @@ def buscar_tarefa(tarefas, id_tarefa):
     return None
 
 
+def filtrar_por_titulo(tarefas, termo):
+    termo = termo.casefold()
+    return [t for t in tarefas if termo in t["titulo"].casefold()]
+
+
 @app.route("/tarefas/<int:id_tarefa>", methods=["PUT"])
 def atualizar_tarefa(id_tarefa):
     tarefa = buscar_tarefa(tarefas, id_tarefa)
@@ -47,9 +52,7 @@ def listar_tarefas():
     busca = request.args.get("busca")
     if busca is None:
         return jsonify(tarefas)
-    termo = busca.casefold()
-    encontradas = [t for t in tarefas if termo in t["titulo"].casefold()]
-    return jsonify(encontradas)
+    return jsonify(filtrar_por_titulo(tarefas, busca))
 
 
 @app.route("/tarefas/<int:id_tarefa>")
